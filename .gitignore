@@ -1,0 +1,25 @@
+# Price data, financials and logos stay on the Mac
+data/
+financials-source/answers/
+logos-source/
+public/logos/
+screenshots/
+
+# Anything that could hold a key, token or password
+.env*
+.dev.vars*
+*.pem
+*.key
+*token*.txt
+credentials*
+
+# Made again by a command, or by the computer
+node_modules/
+dist/
+.wrangler/
+__pycache__/
+*.log
+.DS_Store
+public/python/
+
+node_modules

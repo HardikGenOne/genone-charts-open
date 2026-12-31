@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+/* Dark is a warm black with a copper light on it. Light is white cards on cool grey with a clear blue.
+   Blue and pink are kept for the top and bottom CPR lines, green and red for gains and losses. */
+:root {
+  --ground: #0a0807; --card: #13100e; --raise: #1e1916; --hover: #2b2420; --line: #2a2320; --text: #f6f1ed; --dim: #a69b94;
+  --accent: #ff9d61; --button: #faf5f0; --button-ink: #17110d; --sheen: rgb(255 190 150 / .13); --glow: rgb(214 112 52 / .30);
+  --tc: #6a98ff; --bc: #dd78ee; --up: #2fbd8f; --down: #f4616a; --signal: #f5bd4f; --lift: 0 20px 60px rgb(0 0 0 / .55); color-scheme: dark;
+}
+[data-theme='light'] {
+  --ground: #edf1f7; --card: #ffffff; --raise: #f2f5fa; --hover: #e4eaf4; --line: #dfe5ef; --text: #0f1522; --dim: #596479;
+  --accent: #1f5eff; --button: #1f5eff; --button-ink: #ffffff; --sheen: transparent; --glow: rgb(31 94 255 / .13);
+  --tc: #2459e0; --bc: #a92bc0; --up: #0a8063; --down: #cb2c3c; --signal: #946000; --lift: 0 20px 50px rgb(30 50 90 / .18); color-scheme: light;
+}
+@theme inline {
+  --color-ground: var(--ground); --color-card: var(--card); --color-raise: var(--raise); --color-hover: var(--hover); --color-line: var(--line); --color-text: var(--text); --color-dim: var(--dim);
+  --color-accent: var(--accent); --color-button: var(--button); --color-button-ink: var(--button-ink);
+  --color-tc: var(--tc); --color-bc: var(--bc); --color-up: var(--up); --color-down: var(--down); --color-signal: var(--signal);
+  --font-sans: 'Geist Variable', system-ui, sans-serif; --shadow-lift: var(--lift);
+}
+@layer base {
+  html, body, #root { height: 100%; }
+  body { background: var(--ground); color: var(--text); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  * { border-color: var(--line); scrollbar-width: thin; scrollbar-color: var(--hover) transparent; }
+  button, [role='button'], summary, a { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
+  input[type='search']::-webkit-search-cancel-button { display: none; }
+}
+@utility display { font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; }
+/* A panel with a thin light along its top edge */
+@utility card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: inset 0 1px 0 var(--sheen); }
+/* The one panel that matters most on a page is lit from its corner */
+@utility lit { background: radial-gradient(120% 130% at 12% -20%, var(--glow), transparent 62%), var(--card); }
+/* The same light, faint enough to read prices on */
+@utility lit-soft { background: radial-gradient(90% 90% at 8% -25%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 65%), var(--card); }
+.live-dot { animation: live-dot 1.6s ease-in-out infinite; }
+@keyframes live-dot { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--up) 28%, transparent), 0 0 12px 3px var(--up); } 50% { opacity: .35; box-shadow: 0 0 0 0 transparent, 0 0 2px 0 var(--up); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

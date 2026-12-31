@@ -1,0 +1,8 @@
+**
+!server
+server/*
+!server/market.ts
+!server/alerts
+!src
+src/*
+!src/engine

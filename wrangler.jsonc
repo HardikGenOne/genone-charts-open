@@ -1,0 +1,16 @@
+{
+  // The online site. Everyone gets the pages. Real data needs the owner login (the secret OWNER_LOGIN), or Cloudflare Access while ACCESS_TEAM and ACCESS_AUD are filled in.
+  "name": "genone-charts",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {"directory": "dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": true},
+  // A private R2 bucket. The website only reads its website/ folder (server/data.ts) and never writes. Put your own bucket's name here and in scripts/upload_data.sh
+  "r2_buckets": [{"binding": "DATA", "bucket_name": "your-bucket"}],
+  // Counts wrong logins (server/guesses.ts)
+  "durable_objects": {"bindings": [{"name": "GUESSES", "class_name": "Guesses"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Guesses"]}],
+  // MARKET_API_TOKEN, OWNER_LOGIN and ALERTS_API_TOKEN are secrets, so they are not here. Set them with: bunx wrangler secret put MARKET_API_TOKEN
+  "vars": {"ACCESS_TEAM": "", "ACCESS_AUD": "", "MARKET_API_BASE_URL": "", "ALERTS_API_BASE_URL": ""}
+}

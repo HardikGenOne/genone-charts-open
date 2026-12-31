@@ -1,0 +1,17 @@
+# The alerts engine on Render. In Render: New, Blueprint, and choose this repository. It asks for the values below.
+services:
+  - type: web
+    name: genone-alerts
+    runtime: docker
+    dockerfilePath: ./server/alerts/Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: free                  # sleeps after 15 minutes without a visit, so a cron job opens /health in market hours. 0.5c-512mb ($7 a month) never sleeps
+    autoDeployTrigger: "off"    # a new version goes online only when you press Deploy
+    healthCheckPath: /health
+    envVars:
+      - {key: DATABASE_URL, sync: false}
+      - {key: ALERTS_API_TOKEN, sync: false}
+      - {key: MARKET_API_TOKEN, sync: false}
+      - {key: TELEGRAM_BOT_TOKEN, sync: false}
+      - {key: MARKET_API_BASE_URL, sync: false}

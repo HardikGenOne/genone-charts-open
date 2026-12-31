@@ -1,0 +1,20 @@
+const fix = (x: number, n: number) => (x + Math.sign(x) * 1e-9).toFixed(n);
+export const f1 = (x: number) => fix(x, 1);
+export const f2 = (x: number) => fix(x, 2);
+const minus = (s: string) => s.replace('-', '−');
+export const pct = (x: number) => (Math.abs(x) < 0.005 ? '0.00%' : minus((x > 0 ? '+' : '') + f2(x)) + '%');
+export const signed = (x: number) => minus((x > 0 ? '+' : '') + f2(x));
+export const price = (x: number) => x.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+export const count = (x: number) => x.toLocaleString('en-IN');
+export const rupees = (x: number) => (x < 0 ? '−' : '') + '₹' + Math.abs(Math.round(x)).toLocaleString('en-IN');
+export const tone = (x: number) => (x >= 0.005 ? 'text-up' : x <= -0.005 ? 'text-down' : 'text-dim');
+export const plural = (n: number, one: string, many = one + 's') => `${count(n)} ${n === 1 ? one : many}`;
+// Candle times are Indian clock times stored as if they were UTC
+export const seconds = (date: string) => Date.parse(date) / 1000;
+export const clock = (t: number) => new Date(t * 1000).toISOString().slice(11, 16);
+export const clockSeconds = (t: number) => new Date(t * 1000).toISOString().slice(11, 19);
+export const dateOf = (t: number) => new Date(t * 1000).toISOString().slice(0, 10);
+const format = (o: Intl.DateTimeFormatOptions) => { const f = new Intl.DateTimeFormat('en-GB', {...o, timeZone: 'UTC'}); return (t: number | string) => f.format(new Date(typeof t === 'string' ? t : t * 1000)); };
+export const dayName = format({day: 'numeric', month: 'short', year: '2-digit'});
+export const longDay = format({day: 'numeric', month: 'short', year: 'numeric'});
+export const monthName = format({month: 'short', year: 'numeric'});
